@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Beyblade X Organizer Quiz</title>
+
+    <link rel="icon" href="Ryuga.jpg">
+
+    <style>
+        body {
+            background: radial-gradient(circle, #0a0a0a, #000);
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            color: #00e5ff;
+            text-shadow: 0 0 10px #00e5ff;
+        }
+
+        .quiz-box {
+            background: #111;
+            border: 2px solid #00e5ff;
+            border-radius: 10px;
+            width: 650px;
+            margin: auto;
+            padding: 25px;
+            box-shadow: 0 0 20px #00e5ff;
+        }
+
+        button {
+            background: #ff003c;
+            border: none;
+            padding: 12px;
+            margin: 6px;
+            color: white;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 85%;
+        }
+
+        button:hover {
+            background: #00e5ff;
+            color: black;
+            transform: scale(1.05);
+        }
+
+        .mode button {
+            width: 200px;
+        }
+
+        .question {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>⚡ Beyblade X Tournament Organizer Quiz ⚡</h1>
+
+    <div class="quiz-box">
+
+        <div class="mode">
+            <button onclick="startQuiz('easy')">Easy</button>
+            <button onclick="startQuiz('medium')">Medium</button>
+            <button onclick="startQuiz('hard')">Hard</button>
+        </div>
+
+        <div id="questionBox"></div>
+
+    </div>
+
+    <script>
+
+        let modeQuestions;
+        let index = 0;
+        let score = 0;
+
+        const questions = {
+
+            easy: [
+
+                { q: "What is the main responsibility of a tournament organizer?", o: ["Choose winners", "Run the event according to official rules", "Sell Beyblades", "Control launches"], a: 1 },
+
+                { q: "What must organizers do before the first match begins?", o: ["Explain rules and format", "Start immediately", "Choose finalists", "Let players decide rules"], a: 0 },
+
+                { q: "What should organizers prepare before players arrive?", o: ["Match brackets and stadium setup", "Music playlist", "Food menu", "Player rankings"], a: 0 },
+
+                { q: "What should organizers record during every match?", o: ["Player clothing", "Match results", "Spectator count", "Launch speed"], a: 1 },
+
+                { q: "Who should resolve match disputes?", o: ["Audience", "Players", "Judge or organizer", "Random spectator"], a: 2 },
+
+                { q: "What should organizers encourage during events?", o: ["Arguments", "Fair play and sportsmanship", "Trash talk", "Rule bending"], a: 1 },
+
+                { q: "What should happen if players do not understand a rule?", o: ["Ignore it", "Explain the rule clearly", "End the match", "Let players guess"], a: 1 },
+
+                { q: "Why must rules be consistent across matches?", o: ["Ensure fairness", "Make matches faster", "Reduce players", "Add randomness"], a: 0 },
+
+                { q: "What should organizers do after the tournament?", o: ["Delete results", "Report and submit results", "Restart event", "Ignore standings"], a: 1 },
+
+                { q: "Why is organization important during tournaments?", o: ["Keeps event fair and structured", "Makes battles longer", "Creates confusion", "Reduces players"], a: 0 }
+
+            ],
+
+            medium: [
+
+                { q: "What should an organizer do if a judge is unsure about a ruling?", o: ["Guess", "Check official rules", "Ask audience", "Flip coin"], a: 1 },
+
+                { q: "Why must equipment be inspected before matches?", o: ["Ensure legality and fairness", "Check brand", "Make battles longer", "Add difficulty"], a: 0 },
+
+                { q: "What should organizers do if a player repeatedly delays matches?", o: ["Ignore it", "Apply time management rules", "Award them wins", "End tournament"], a: 1 },
+
+                { q: "Why are tournament brackets important?", o: ["Structure match progression", "Decorate the event", "Randomize players", "Slow matches"], a: 0 },
+
+                { q: "What should happen if unsportsmanlike conduct occurs?", o: ["Ignore it", "Warning or penalty", "Automatic win", "Restart tournament"], a: 1 },
+
+                { q: "What must organizers ensure about the play area?", o: ["Safe and stable environment", "Loud music", "Large crowds", "Fast battles"], a: 0 },
+
+                { q: "What is a judge's responsibility during battles?", o: ["Sell parts", "Observe and enforce rules", "Pick winners", "Control launch power"], a: 1 },
+
+                { q: "Why must match results be accurate?", o: ["Maintain tournament rankings", "Reduce battles", "Increase difficulty", "End matches early"], a: 0 },
+
+                { q: "What should organizers do if equipment breaks mid-event?", o: ["Ignore it", "Pause and resolve the issue", "End tournament", "Award wins"], a: 1 },
+
+                { q: "What should organizers do before the finals begin?", o: ["Confirm bracket results and rules", "Restart event", "Change rules", "Choose winner"], a: 0 }
+
+            ],
+
+            hard: [
+
+                { q: "A judge ruling causes disagreement among players but follows the official rules. What should the organizer do?", o: ["Overturn ruling", "Support the rule-based decision", "Let audience vote", "Restart match"], a: 1 },
+
+                { q: "Two matches are scheduled at the same time but only one stadium is available. What should the organizer prioritize?", o: ["Player preference", "Efficient scheduling and fairness", "Coin flip", "Cancel one match"], a: 1 },
+
+                { q: "A scoring mistake is discovered after several rounds. What should the organizer do?", o: ["Ignore it", "Correct the bracket and inform players", "Restart tournament", "Delete results"], a: 1 },
+
+                { q: "If a judge makes inconsistent rulings between matches, what should the organizer do?", o: ["Ignore it", "Review rules and ensure consistent enforcement", "Replace players", "Restart bracket"], a: 1 },
+
+                { q: "A dispute occurs where evidence of rule violation is unclear. What should guide the final decision?", o: ["Audience opinion", "Official rules and judge interpretation", "Coin toss", "Player vote"], a: 1 },
+
+                { q: "If an organizer realizes the tournament format was explained incorrectly earlier, what should happen?", o: ["Continue silently", "Clarify and correct the format immediately", "End tournament", "Change winners"], a: 1 },
+
+                { q: "Why is accurate bracket progression important?", o: ["Maintains competitive integrity", "Reduces players", "Ends matches faster", "Adds difficulty"], a: 0 },
+
+                { q: "If the play environment changes (crowd interference, unstable stadium), what should organizers do?", o: ["Ignore it", "Pause matches and restore fair conditions", "Award points", "Restart tournament"], a: 1 },
+
+                { q: "What should organizers prioritize when making difficult rulings?", o: ["Popularity", "Fairness and rule consistency", "Speed", "Player requests"], a: 1 },
+
+                { q: "What is the most important principle for tournament organizers?", o: ["Fair competition and rule enforcement", "Fast matches", "Large crowds", "Random outcomes"], a: 0 }
+
+            ]
+
+        };
+
+        function startQuiz(mode) {
+            modeQuestions = questions[mode];
+            index = 0;
+            score = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            let q = modeQuestions[index];
+            let html = "<div class='question'>" + q.q + "</div>";
+
+            q.o.forEach((opt, i) => {
+                html += `<button onclick="answer(${i})">${opt}</button><br>`;
+            });
+
+            document.getElementById("questionBox").innerHTML = html;
+        }
+
+        function answer(choice) {
+            if (choice === modeQuestions[index].a) {
+                score++;
+            }
+
+            index++;
+
+            if (index >= modeQuestions.length) {
+                document.getElementById("questionBox").innerHTML =
+                    "<h2>Your Score: " + score + "/" + modeQuestions.length + "</h2>";
+            } else {
+                showQuestion();
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
